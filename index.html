@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTEMIS — Humanity's Return to the Moon</title>
+<meta name="description" content="A comprehensive report on NASA's Artemis program — the technologies, partnerships, and missions powering humanity's permanent return to the Moon and the road to Mars.">
+<meta property="og:title" content="ARTEMIS — Humanity's Return to the Moon">
+<meta property="og:description" content="The technologies, partnerships, and bold ambitions powering humanity's return to the lunar surface — and beyond, to Mars.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<style>
+  :root {
+    --void: #06080d;
+    --deep-space: #0a0e18;
+    --nebula: #0f1526;
+    --slate: #1a2038;
+    --steel: #2a3352;
+    --silver-mist: #8892b0;
+    --moonlight: #ccd6f6;
+    --pure-light: #e6f1ff;
+    --lunar-gold: #c9a84c;
+    --solar-amber: #e8c45a;
+    --ice-blue: #4fc3f7;
+    --deep-cyan: #00acc1;
+    --aurora-teal: #26c6da;
+    --accent-rose: #f48fb1;
+    --mars-red: #ef5350;
+    --nebula-purple: #7c4dff;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+    --parallax-y: 0px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--steel) var(--void);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--void);
+    color: var(--moonlight);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.3);
+    color: var(--pure-light);
+  }
+
+  /* ===== SKIP NAV ===== */
+  .skip-nav {
+    position: absolute;
+    top: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--lunar-gold);
+    color: var(--void);
+    padding: 0.5rem 1.5rem;
+    border-radius: 0 0 8px 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    z-index: 10000;
+    text-decoration: none;
+    transition: top 0.3s ease;
+  }
+  .skip-nav:focus {
+    top: 0;
+  }
+
+  /* ===== SCREEN READER ONLY ===== */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ===== UTILITY CLASSES ===== */
+  .hl { color: var(--pure-light); }
+  .hl-gold { color: var(--lunar-gold); }
+
+  /* ===== STARFIELD BACKGROUND ===== */
+  .starfield {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 15% 90%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 25% 45%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 5% 60%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 75% 25%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 95% 50%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 55% 95%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 20% 5%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1px 1px at 65% 65%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 80% 90%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 35% 15%, rgba(200,200,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 12% 75%, rgba(200,220,255,0.5), transparent);
+    background-color: var(--void);
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes slowPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes expandLine {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(201,168,76,0.1); }
+    50% { box-shadow: 0 0 40px rgba(201,168,76,0.25); }
+  }
+
+  @keyframes orbitFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(1deg); }
+    75% { transform: translateY(8px) rotate(-1deg); }
+  }
+
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(6, 8, 13, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    padding: 0 2rem;
+    transition: all 0.3s ease;
+  }
+
+  nav .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  nav .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    color: var(--lunar-gold);
+    text-transform: uppercase;
+  }
+
+  nav .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  nav .nav-links a {
+    color: var(--silver-mist);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+  }
+
+  nav .nav-links a:hover {
+    color: var(--lunar-gold);
+  }
+
+  nav .nav-links a.active {
+    color: var(--lunar-gold);
+    position: relative;
+  }
+  nav .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--lunar-gold);
+    border-radius: 1px;
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--lunar-gold);
+    transition: all 0.3s ease;
+  }
+  .nav-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+    background: url('https://www.nasa.gov/wp-content/uploads/2022/12/artemis_i_launch_nhq202211160029.jpg') center/cover no-repeat;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 8, 13, 0.72);
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(to top, var(--void), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    margin-bottom: 2rem;
+    animation: fadeIn 1s ease-out 0.3s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--pure-light);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1.2s ease-out 0.5s both;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title .gold {
+    background: linear-gradient(135deg, var(--lunar-gold), var(--solar-amber), #f0d878);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--silver-mist);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    animation: fadeUp 1.2s ease-out 0.8s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1.2s ease-out 1.1s both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--lunar-gold);
+    line-height: 1.1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--silver-mist);
+    margin-top: 0.3rem;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollBounce 2s ease-in-out infinite;
+    animation-delay: 2s;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1.5s forwards, scrollBounce 2s ease-in-out 2.5s infinite;
+  }
+
+  .scroll-indicator span {
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--lunar-gold), transparent);
+    margin: 0 auto;
+  }
+
+  .scroll-indicator p {
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--silver-mist);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ===== SECTION STYLES ===== */
+  section {
+    padding: 6rem 0;
+    position: relative;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--lunar-gold);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--pure-light);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+  }
+
+  .section-intro {
+    font-size: 1.15rem;
+    color: var(--silver-mist);
+    max-width: 750px;
+    line-height: 1.85;
+    margin-bottom: 3rem;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== FULL-WIDTH SECTION IMAGE BREAKS ===== */
+  .section-image {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    height: 50vh;
+    min-height: 350px;
+    max-height: 500px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+  }
+  .section-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--void) 0%, rgba(6,8,13,0.3) 20%, rgba(6,8,13,0.3) 80%, var(--void) 100%);
+  }
+  .section-image .image-caption {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ===== SECTION BACKGROUND IMAGE ===== */
+  .section-bg {
+    position: relative;
+  }
+  .section-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--section-bg-image);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.07;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ===== PULL QUOTE ===== */
+  .pull-quote {
+    border-left: 3px solid var(--lunar-gold);
+    padding: 2rem 2.5rem;
+    margin: 3rem 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .pull-quote p {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--pure-light);
+    line-height: 1.7;
+  }
+
+  .pull-quote cite {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--lunar-gold);
+    margin-top: 1rem;
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* ===== KEY STAT CARDS ===== */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .stat-card {
+    background: linear-gradient(145deg, rgba(26, 32, 56, 0.6), rgba(15, 21, 38, 0.8));
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s ease;
+    animation: glowPulse 4s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  .stat-card:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    transform: translateY(-4px);
+  }
+
+  .stat-card .stat-number {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--lunar-gold);
+    line-height: 1.1;
+  }
+
+  .stat-card .stat-desc {
+    font-size: 0.8rem;
+    color: var(--silver-mist);
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 2.5rem 0;
+    border-radius: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table-wrapper .comparison-table {
+    margin: 0;
+    min-width: 700px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2.5rem 0;
+    font-size: 0.92rem;
+  }
+
+  .comparison-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    padding: 1.2rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid rgba(201, 168, 76, 0.25);
+    background: rgba(15, 21, 38, 0.6);
+  }
+
+  .comparison-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(42, 51, 82, 0.5);
+    vertical-align: top;
+  }
+
+  .comparison-table tbody tr {
+    transition: background 0.3s ease;
+  }
+
+  .comparison-table tbody tr:hover {
+    background: rgba(201, 168, 76, 0.03);
+  }
+
+  .comparison-table tbody tr:nth-child(even) {
+    background: rgba(26, 32, 56, 0.25);
+  }
+
+  .comparison-table .col-system {
+    font-weight: 700;
+    color: var(--pure-light);
+    white-space: nowrap;
+  }
+
+  .comparison-table .col-apollo {
+    color: var(--silver-mist);
+  }
+
+  .comparison-table .col-artemis {
+    color: var(--ice-blue);
+  }
+
+  .comparison-table .improvement-badge {
+    display: inline-block;
+    background: rgba(201, 168, 76, 0.12);
+    color: var(--lunar-gold);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    margin-left: 0.4rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ===== TECH CARDS ===== */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+  }
+
+  .tech-card {
+    background: linear-gradient(165deg, rgba(26, 32, 56, 0.5), rgba(10, 14, 24, 0.8));
+    border: 1px solid rgba(136, 146, 176, 0.1);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, var(--lunar-gold), var(--ice-blue));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .tech-card:hover {
+    border-color: rgba(201, 168, 76, 0.2);
+    transform: translateY(-6px);
+  }
+
+  .tech-card:hover::before {
+    opacity: 1;
+  }
+
+  .tech-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--pure-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .tech-card p {
+    color: var(--silver-mist);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .tech-card .card-detail {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(136,146,176,0.1);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ice-blue);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline {
+    position: relative;
+    padding: 2rem 0;
+    margin: 3rem 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--lunar-gold), var(--ice-blue), var(--mars-red));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 80px;
+    margin-bottom: 3rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--lunar-gold);
+    background: var(--void);
+  }
+
+  .timeline-item.completed::before {
+    background: var(--lunar-gold);
+  }
+
+  .timeline-item.current::before {
+    background: var(--ice-blue);
+    border-color: var(--ice-blue);
+    box-shadow: 0 0 12px rgba(79, 195, 247, 0.5);
+  }
+
+  .timeline-item.future::before {
+    border-color: var(--steel);
+    background: var(--deep-space);
+  }
+
+  .timeline-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: var(--lunar-gold);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--pure-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-desc {
+    color: var(--silver-mist);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ===== CONTENT BLOCKS ===== */
+  .content-block {
+    margin: 2.5rem 0;
+  }
+
+  .content-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--pure-light);
+    margin-bottom: 1rem;
+  }
+
+  .content-block h4 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ice-blue);
+    margin-bottom: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .content-block p {
+    color: var(--silver-mist);
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  .content-block ul {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+  }
+
+  .content-block ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.6rem;
+    color: var(--silver-mist);
+    line-height: 1.7;
+  }
+
+  .content-block ul li::before {
+    content: '\25C6';
+    position: absolute;
+    left: 0;
+    color: var(--lunar-gold);
+    font-size: 0.5rem;
+    top: 0.55rem;
+  }
+
+  /* ===== FEATURE LIST ===== */
+  .feature-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 1rem;
+    background: rgba(26, 32, 56, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(136, 146, 176, 0.06);
+  }
+
+  .feature-item .fi-text {
+    font-size: 0.9rem;
+    color: var(--silver-mist);
+    line-height: 1.6;
+  }
+
+  .feature-item .fi-text strong {
+    color: var(--pure-light);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  /* ===== PARTNER GRID ===== */
+  .partner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .partner-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(165deg, rgba(26, 32, 56, 0.4), rgba(10, 14, 24, 0.6));
+    border: 1px solid rgba(136, 146, 176, 0.08);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .partner-card:hover {
+    border-color: rgba(201, 168, 76, 0.2);
+    transform: translateY(-4px);
+  }
+
+  .partner-card .partner-abbr {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--lunar-gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .partner-card .partner-name {
+    font-size: 0.78rem;
+    color: var(--silver-mist);
+    letter-spacing: 0.5px;
+  }
+
+  .partner-card .partner-role {
+    font-size: 0.72rem;
+    color: var(--steel);
+    margin-top: 0.3rem;
+    font-family: var(--font-mono);
+  }
+
+  .partner-card.partner-lead {
+    border-color: rgba(201, 168, 76, 0.3);
+    background: linear-gradient(165deg, rgba(201, 168, 76, 0.08), rgba(10, 14, 24, 0.6));
+  }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.06), rgba(0,172,193,0.03));
+    border: 1px solid rgba(79,195,247,0.15);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2.5rem 0;
+  }
+
+  .info-box.gold {
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(232,196,90,0.03));
+    border-color: rgba(201,168,76,0.15);
+  }
+
+  .info-box.red {
+    background: linear-gradient(135deg, rgba(239,83,80,0.06), rgba(244,143,177,0.03));
+    border-color: rgba(239,83,80,0.12);
+  }
+
+  .info-box h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--pure-light);
+    margin-bottom: 0.8rem;
+  }
+
+  .info-box p {
+    color: var(--silver-mist);
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+
+  /* ===== BACK TO TOP BUTTON ===== */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.15);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    color: var(--lunar-gold);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+  .back-to-top:hover {
+    background: rgba(201, 168, 76, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid rgba(201, 168, 76, 0.12);
+    padding: 4rem 0 3rem;
+    text-align: center;
+    margin-top: 4rem;
+  }
+
+  footer .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: var(--lunar-gold);
+    margin-bottom: 1rem;
+  }
+
+  footer p {
+    color: var(--steel);
+    font-size: 0.82rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  footer .sources {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(42, 51, 82, 0.5);
+    text-align: left;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  footer .sources h4 {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    margin-bottom: 1rem;
+  }
+
+  footer .sources a {
+    display: block;
+    color: var(--steel);
+    text-decoration: none;
+    font-size: 0.78rem;
+    padding: 0.3rem 0;
+    transition: color 0.3s ease;
+  }
+
+  footer .sources a:hover {
+    color: var(--ice-blue);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-toggle { display: flex; }
+    nav .nav-links {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(6, 8, 13, 0.95);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      padding: 1rem 2rem 1.5rem;
+      gap: 0;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    nav .nav-links.open { display: flex; }
+    nav .nav-links li { padding: 0.5rem 0; }
+
+    .hero-eyebrow { letter-spacing: 3px; font-size: 0.6rem; }
+    .hero { min-height: auto; padding: 7rem 1.5rem 5rem; }
+    .scroll-indicator { display: none; }
+    .hero-stat-value { font-size: 1.8rem; }
+    .pull-quote { padding: 1.5rem; }
+    .pull-quote p { font-size: 1.1rem; }
+
+    .hero-stats { gap: 1.5rem; }
+    .comparison-table { font-size: 0.82rem; }
+    .comparison-table thead th,
+    .comparison-table tbody td { padding: 0.8rem 0.5rem; }
+    .timeline::before { left: 15px; }
+    .timeline-item { padding-left: 50px; }
+    .timeline-item::before { left: 8px; width: 16px; height: 16px; }
+    .tech-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 0; }
+
+    .section-image { background-attachment: scroll; }
+  }
+
+  /* ===== PREFERS REDUCED MOTION ===== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== IMAGE COMPARISON PANELS ===== */
+  .image-comparison {
+    margin: 3rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid rgba(201, 168, 76, 0.12);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+  }
+  .image-comparison-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .image-comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .comparison-card {
+    background: rgba(15, 21, 38, 0.7);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    margin: 0;
+  }
+  .comparison-card:hover {
+    border-color: rgba(201, 168, 76, 0.4);
+    transform: translateY(-4px);
+  }
+  .comparison-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--nebula);
+    position: relative;
+  }
+  .comparison-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(15, 21, 38, 0.9), transparent);
+  }
+  .comparison-card figcaption {
+    padding: 1rem 1.25rem;
+  }
+  .comparison-card figcaption h4 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--pure-light);
+    margin-bottom: 0.25rem;
+  }
+  .comparison-card figcaption .comparison-era {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .comparison-specs {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: var(--silver-mist);
+    letter-spacing: 0.5px;
+  }
+  .comparison-specs strong {
+    color: var(--moonlight);
+  }
+  .image-comparison-caption {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--silver-mist);
+    text-align: center;
+    margin-top: 1rem;
+    opacity: 0.6;
+  }
+
+  /* ===== STAT CARD GRIDS ===== */
+  .stat-grid-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lunar-gold);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .stat-grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .stat-grid-card {
+    background: rgba(15, 21, 38, 0.6);
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    border-radius: 8px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .stat-grid-card:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    transform: translateY(-3px);
+  }
+  .stat-grid-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--lunar-gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-grid-value.color-blue { color: var(--ice-blue); }
+  .stat-grid-value.color-teal { color: var(--aurora-teal); }
+  .stat-grid-value.color-silver { color: var(--silver-mist); }
+  .stat-grid-unit {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--silver-mist);
+    display: block;
+    margin-top: 0.2rem;
+  }
+  .stat-grid-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-top: 0.5rem;
+  }
+  .stat-grid-detail {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--silver-mist);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+  .stat-grid-cards.gateway-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    max-width: 900px;
+  }
+
+  @media (max-width: 768px) {
+    .image-comparison-grid { grid-template-columns: 1fr; }
+    .stat-grid-cards { grid-template-columns: 1fr 1fr; }
+    .stat-grid-cards.gateway-grid { grid-template-columns: 1fr 1fr; }
+    .comparison-card figcaption h4 { font-size: 1rem; }
+    .stat-grid-value { font-size: 1.6rem; }
+  }
+  @media (max-width: 480px) {
+    .stat-grid-cards, .stat-grid-cards.gateway-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== PRINT STYLES ===== */
+  @media print {
+    body { background: white; color: #1a1a1a; }
+    .starfield, .star, nav, .scroll-indicator, .back-to-top, .nav-toggle, .section-image { display: none !important; }
+    .hero { min-height: auto; padding: 2rem 0; background: none !important; }
+    .hero::before, .hero::after { display: none; }
+    .hero-title, .hero-title .gold { color: #1a1a1a; -webkit-text-fill-color: #1a1a1a; background: none; }
+    .hero-eyebrow, .hero-subtitle { color: #444; }
+    .hero-stat-value { color: #1a1a1a; }
+    .hero-stat-label, .section-label, .timeline-year { color: #666; }
+    .section-title, .content-block h3, .tech-card h3, .timeline-title, .info-box h4, .pull-quote p { color: #1a1a1a; }
+    .section-intro, .content-block p, .tech-card p, .timeline-desc, .info-box p, .pull-quote cite { color: #333; }
+    .stat-card, .tech-card, .partner-card, .feature-item, .info-box { background: #f5f5f5; border-color: #ddd; box-shadow: none; animation: none; }
+    .comparison-table thead th { background: #eee; color: #1a1a1a; border-color: #ccc; }
+    .comparison-table tbody td { color: #333; border-color: #ddd; }
+    .col-artemis { color: #0066cc !important; }
+    .improvement-badge { background: #eee; color: #333; }
+    .section-divider { background: #ccc; }
+    .pull-quote { border-color: #999; background: #f9f9f9; }
+    .hl, .hl-gold, .content-block h4, .stat-number, .stat-card .stat-number { color: #1a1a1a; }
+    footer { border-color: #ccc; }
+    footer p, footer .sources a { color: #555; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    a { color: #0066cc; }
+    .timeline::before { background: #999; }
+    .timeline-item::before { border-color: #999; }
+    .timeline-item.completed::before { background: #666; }
+    .section-bg::before { display: none; }
+    .image-comparison { border-color: #ccc; break-inside: avoid; }
+    .comparison-card { background: #f5f5f5; border-color: #ddd; }
+    .comparison-card figcaption h4 { color: #1a1a1a; }
+    .comparison-specs, .comparison-card figcaption .comparison-era { color: #555; }
+    .image-comparison-title, .stat-grid-title { color: #1a1a1a; }
+    .stat-grid-card { background: #f5f5f5; border-color: #ddd; }
+    .stat-grid-value { color: #1a1a1a; }
+    .stat-grid-unit, .stat-grid-label, .stat-grid-detail { color: #555; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-nav">Skip to content</a>
+<div class="starfield">
+  <div class="star" style="top:8%;left:12%;animation-duration:3s;animation-delay:0s"></div>
+  <div class="star" style="top:22%;left:78%;animation-duration:4s;animation-delay:1.2s"></div>
+  <div class="star" style="top:45%;left:35%;animation-duration:3.5s;animation-delay:0.5s"></div>
+  <div class="star" style="top:67%;left:90%;animation-duration:5s;animation-delay:2s"></div>
+  <div class="star" style="top:85%;left:55%;animation-duration:3.8s;animation-delay:0.8s"></div>
+  <div class="star" style="top:15%;left:60%;animation-duration:4.2s;animation-delay:1.5s"></div>
+  <div class="star" style="top:72%;left:20%;animation-duration:3.3s;animation-delay:2.5s"></div>
+  <div class="star" style="top:38%;left:92%;animation-duration:4.8s;animation-delay:0.3s"></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Artemis</div>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#apollo-vs-artemis">Apollo vs Artemis</a></li>
+      <li><a href="#mission-architecture">Architecture</a></li>
+      <li><a href="#long-term-tech">Long-Term Tech</a></li>
+      <li><a href="#south-pole">South Pole</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#path-to-mars">Mars</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">National Aeronautics and Space Administration</p>
+  <h1 class="hero-title">
+    <span class="gold">ARTEMIS</span><br>
+    Return to the Moon
+  </h1>
+  <p class="hero-subtitle">
+    The technologies, partnerships, and bold ambitions powering humanity's
+    permanent return to the lunar surface — and the road beyond, to Mars.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">384,400</div>
+      <div class="hero-stat-label">km to the Moon</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">2026–31</div>
+      <div class="hero-stat-label">Mission Window</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">6+</div>
+      <div class="hero-stat-label">Planned Missions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">10+</div>
+      <div class="hero-stat-label">Partner Nations</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</header>
+
+<div class="container" id="main-content">
+
+<!-- ============================================================ -->
+<!-- SECTION: PROGRAM OVERVIEW -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="overview" aria-label="Program Overview">
+  <div class="section-label reveal">Section 01 — Program Overview</div>
+  <h2 class="section-title reveal">A New Era of Lunar Exploration</h2>
+  <p class="section-intro reveal">
+    Artemis is NASA's ambitious program to return humans to the Moon for the first time
+    since Apollo 17 in December 1972. Named for the twin sister of Apollo in Greek mythology,
+    the program aims not merely to revisit the lunar surface, but to establish a sustained,
+    permanent human presence — a foundation for eventual crewed missions to Mars and beyond.
+  </p>
+
+  <div class="stat-grid reveal">
+    <div class="stat-card" style="--delay: 0s">
+      <div class="stat-number">50+</div>
+      <div class="stat-desc">Years Since Last Moonwalk</div>
+    </div>
+    <div class="stat-card" style="--delay: 0.5s">
+      <div class="stat-number">1st</div>
+      <div class="stat-desc">Woman on the Moon</div>
+    </div>
+    <div class="stat-card" style="--delay: 1s">
+      <div class="stat-number">21</div>
+      <div class="stat-desc">Days Max Mission Duration</div>
+    </div>
+    <div class="stat-card" style="--delay: 1.5s">
+      <div class="stat-number">8.8M</div>
+      <div class="stat-desc">Pounds SLS Thrust</div>
+    </div>
+  </div>
+
+  <div class="content-block reveal">
+    <p>
+      Unlike Apollo, which was driven by Cold War competition and focused on proving
+      capability with brief lunar sorties, Artemis is designed from the ground up for
+      <strong class="hl">sustainability</strong>. The program
+      combines government expertise with commercial innovation, international partnerships
+      spanning four space agencies, and cutting-edge technologies that simply did not exist
+      in the 1960s and 1970s.
+    </p>
+    <p>
+      The program's core objectives include landing the first woman and first person of
+      color on the Moon, establishing the Gateway lunar space station in orbit, deploying
+      surface habitats and infrastructure at the lunar south pole, demonstrating in-situ
+      resource utilization (ISRU) technologies, and validating systems and operations
+      critical for eventual crewed Mars missions.
+    </p>
+  </div>
+
+  <div class="pull-quote reveal">
+    <p>
+      "With Artemis missions, NASA will land the first woman and first person of color on the
+      Moon, using innovative technologies to explore more of the lunar surface than ever before.
+      We will collaborate with commercial and international partners and establish the first
+      long-term presence on the Moon."
+    </p>
+    <cite>— NASA Artemis Program Statement</cite>
+  </div>
+</section>
+
+<!-- CINEMATIC IMAGE BREAK: Apollo Moonwalk -->
+<div class="section-image" style="background-image:url('as11-40-5874-medium.jpg')">
+  <span class="image-caption">Apollo 11 — Buzz Aldrin with the U.S. flag on the lunar surface, 1969 / NASA</span>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION: APOLLO VS ARTEMIS -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="apollo-vs-artemis" aria-label="Apollo vs Artemis Comparison">
+  <div class="section-label reveal">Section 02 — Then and Now</div>
+  <h2 class="section-title reveal">Apollo vs. Artemis:<br>A Half-Century of Progress</h2>
+  <p class="section-intro reveal">
+    Every major system has been reimagined. From computing power to life support,
+    materials science to communication, the technological gulf between Apollo and
+    Artemis is staggering. Here is a comprehensive comparison across all critical systems.
+  </p>
+
+  <div class="table-wrapper reveal">
+    <table class="comparison-table">
+      <caption class="sr-only">Comparison of Apollo and Artemis program technologies across 12 key systems</caption>
+      <thead>
+        <tr>
+          <th style="width: 18%">System</th>
+          <th style="width: 36%">Apollo (1960s–70s)</th>
+          <th style="width: 46%">Artemis (2020s–30s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-system">Launch Vehicle</td>
+          <td class="col-apollo">Saturn V — 7.5 million lbs thrust; expendable, single-use</td>
+          <td class="col-artemis">Space Launch System (SLS) — 8.8 million lbs thrust; 15% more powerful
+            <span class="improvement-badge">+15% thrust</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Crew Capsule</td>
+          <td class="col-apollo">Apollo Command Module — 3 crew, 14 days max, 210 ft³ habitable volume</td>
+          <td class="col-artemis">Orion — 4 crew, 21 days max, ~316 ft³ habitable volume; glass cockpit, solar-powered
+            <span class="improvement-badge">+50% volume</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Computing</td>
+          <td class="col-apollo">Apollo Guidance Computer — single unit, 74 KB memory, 0.043 MHz processor</td>
+          <td class="col-artemis">Orion flight computers — 4 redundant modules, 128,000× more memory, 20,000× faster
+            <span class="improvement-badge">128,000× memory</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Power</td>
+          <td class="col-apollo">Fuel cells — finite hydrogen/oxygen supply, limited mission duration</td>
+          <td class="col-artemis">Solar arrays — renewable energy, unlimited duration potential; planned nuclear fission reactors (100 kWe)
+            <span class="improvement-badge">Renewable</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Spacesuits</td>
+          <td class="col-apollo">A7L — limited mobility, designed only for male astronauts, 7-hour EVA max</td>
+          <td class="col-artemis">AxEMU by Axiom/Prada — full mobility (walk, kneel, bend), fits 90%+ of adults, 8-hour EVA, 4G comms, HD camera, regenerable CO₂ scrubbing
+            <span class="improvement-badge">Universal fit</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Life Support</td>
+          <td class="col-apollo">100% oxygen atmosphere; basic CO₂ scrubbing with lithium hydroxide canisters</td>
+          <td class="col-artemis">Nitrogen-oxygen mix (Earth-like); regenerable CO₂ removal; advanced thermal control; galley, exercise, waste management systems
+            <span class="improvement-badge">Regenerable</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Communications</td>
+          <td class="col-apollo">VHF/UHF radio — a few kilobits per second; periodic ground station coverage</td>
+          <td class="col-artemis">Laser optical comms (O2O) — 260 Mbps, 4K video from the Moon; Deep Space Network + Near Space Network for continuous coverage
+            <span class="improvement-badge">260 Mbps</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Landing System</td>
+          <td class="col-apollo">Lunar Module — 2 crew, &lt;75 hours surface stay, single descent engine</td>
+          <td class="col-artemis">Starship HLS (~50 m tall) — 2+ crew, ~7 day surface stay, massive payload capacity; Blue Moon Mk2 alternative
+            <span class="improvement-badge">7-day stays</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Navigation</td>
+          <td class="col-apollo">Star tracker + ground-based tracking; manual sextant backup</td>
+          <td class="col-artemis">GPS-like systems, autonomous optical nav, terrain-relative navigation, 1,200+ onboard sensors
+            <span class="improvement-badge">Autonomous</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Materials</td>
+          <td class="col-apollo">Aluminum alloys, ablative heat shields, nylon parachute cables</td>
+          <td class="col-artemis">Advanced composites, 3D-printed components, high-tech fabric parachute risers, improved AVCOAT heat shield
+            <span class="improvement-badge">3D printed</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Orbital Station</td>
+          <td class="col-apollo">None — direct transit only</td>
+          <td class="col-artemis">Gateway — 63-ton space station in lunar orbit; 4 crew for up to 3 months; international modules from ESA, JAXA, CSA
+            <span class="improvement-badge">New capability</span></td>
+        </tr>
+        <tr>
+          <td class="col-system">Surface Mobility</td>
+          <td class="col-apollo">Lunar Roving Vehicle — unpressurized, 92 km max range, battery-powered</td>
+          <td class="col-artemis">Lunar Terrain Vehicle + Habitable Mobility Platform — pressurized cabin for multi-week expeditions, advanced life support
+            <span class="improvement-badge">Weeks-long range</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box gold reveal">
+    <h4>The Computing Leap</h4>
+    <p>
+      The Apollo Guidance Computer had roughly the processing power of a modern pocket calculator —
+      74 kilobytes of memory and a 0.043 MHz clock speed. A single Orion redundant computer module
+      weighs only 75% of that entire Apollo computer yet carries <strong class="hl">128,000 times
+      more memory</strong> and runs <strong class="hl">20,000 times faster</strong>.
+      Orion carries four such modules for full quad-redundancy, alongside over 1,200 sensors and a
+      modern glass cockpit with digital displays replacing Apollo's mechanical switches and analog gauges.
+    </p>
+  </div>
+
+  <div class="content-block reveal">
+    <h3>Parachutes and Recovery</h3>
+    <p>
+      Even seemingly simple systems have been revolutionized. Orion's parachutes use high-tech fabric
+      materials rather than metal cables for the risers, making them lighter yet stronger. Improved
+      packing techniques ensure more reliable deployment, and the system has been tested across dozens
+      of drop scenarios. The capsule's AVCOAT heat shield, while conceptually similar to Apollo's
+      ablative design, incorporates modern manufacturing processes and materials science to handle the
+      extreme temperatures of lunar-return reentry at approximately 25,000 mph.
+    </p>
+  </div>
+
+  <!-- Image Comparison: Launch Vehicles (replaces SVG 1) -->
+  <div class="image-comparison reveal">
+    <div class="image-comparison-title">Launch Vehicle Comparison</div>
+    <div class="image-comparison-grid">
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/6900540/6900540~large.jpg')"></div>
+        <figcaption>
+          <h4>Saturn V</h4>
+          <span class="comparison-era">Apollo Era &middot; 1967&ndash;1973</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> 111 m (363 ft)<br>
+            <strong>Payload to TLI:</strong> 48,600 kg<br>
+            <strong>Engines:</strong> 5&times; F-1 (S-IC stage)<br>
+            <strong>Thrust:</strong> 35,100 kN at liftoff
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('sls-moon-closeup.jpg')"></div>
+        <figcaption>
+          <h4>SLS Block 1</h4>
+          <span class="comparison-era">Artemis I&ndash;III &middot; 2022&ndash;present</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> 98 m (322 ft)<br>
+            <strong>Payload to TLI:</strong> 27,000 kg<br>
+            <strong>Engines:</strong> 4&times; RS-25 + 2&times; SRBs<br>
+            <strong>Thrust:</strong> 39,100 kN at liftoff
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/Artemis_1B_Crew_InFLight/Artemis_1B_Crew_InFLight~large.jpg')"></div>
+        <figcaption>
+          <h4>SLS Block 1B / Block 2</h4>
+          <span class="comparison-era">Planned &middot; Late 2020s</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> 111 m (365 ft)<br>
+            <strong>Payload to TLI:</strong> 46,000 kg<br>
+            <strong>Engines:</strong> 4&times; RS-25 + Adv. Boosters<br>
+            <strong>Thrust:</strong> &gt;41,000 kN at liftoff
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/11%2003%2024%20artemis%203%20on%20surface/11%2003%2024%20artemis%203%20on%20surface~large.jpg')"></div>
+        <figcaption>
+          <h4>Starship HLS</h4>
+          <span class="comparison-era">Artemis III&ndash;IV &middot; 2026+</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> 50 m (lander variant)<br>
+            <strong>Payload to surface:</strong> 100,000+ kg<br>
+            <strong>Engines:</strong> 6&times; Raptor (3 sea-level, 3 vacuum)<br>
+            <strong>Propellant:</strong> Methalox (CH&#8324;/LOX)
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="image-comparison-caption">NASA photographs &mdash; vehicles not shown at mutual scale</p>
+  </div>
+
+  <!-- Image Comparison: Crew Capsules (replaces SVG 2) -->
+  <div class="image-comparison reveal">
+    <div class="image-comparison-title">Crew Capsule Comparison</div>
+    <div class="image-comparison-grid">
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/S68-41156/S68-41156~large.jpg')"></div>
+        <figcaption>
+          <h4>Apollo Command Module</h4>
+          <span class="comparison-era">1968&ndash;1975</span>
+          <p class="comparison-specs">
+            <strong>Diameter:</strong> 3.9 m (12.8 ft)<br>
+            <strong>Habitable volume:</strong> 6.2 m&sup3;<br>
+            <strong>Crew:</strong> 3 astronauts<br>
+            <strong>Max mission:</strong> 14 days<br>
+            <strong>Reentry speed:</strong> ~40,000 km/h
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('orion-exploded.webp')"></div>
+        <figcaption>
+          <h4>Orion MPCV</h4>
+          <span class="comparison-era">2022&ndash;present</span>
+          <p class="comparison-specs">
+            <strong>Diameter:</strong> 5.0 m (16.5 ft)<br>
+            <strong>Habitable volume:</strong> 9.3 m&sup3; (+50%)<br>
+            <strong>Crew:</strong> 4 astronauts<br>
+            <strong>Max mission:</strong> 21 days (solo) / 90 days (docked)<br>
+            <strong>Reentry speed:</strong> ~40,000 km/h
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="image-comparison-caption">Orion is 28% wider with 50% more habitable volume than Apollo</p>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: MISSION ARCHITECTURE -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="mission-architecture" class="section-bg" aria-label="Mission Architecture" style="--section-bg-image: url('https://www.nasa.gov/wp-content/uploads/2023/03/52481756807_f1d16d6418_o.jpg')">
+  <div class="section-label reveal">Section 03 — Mission Architecture</div>
+  <h2 class="section-title reveal">The Vehicles of Artemis</h2>
+  <p class="section-intro reveal">
+    Artemis relies on an integrated architecture of launch vehicles, crew capsules,
+    orbital stations, and lunar landers — each representing the cutting edge of space engineering.
+  </p>
+
+  <div class="tech-grid reveal">
+    <div class="tech-card">
+      <h3>Space Launch System (SLS)</h3>
+      <p>
+        The most powerful rocket ever built, SLS generates 8.8 million pounds of thrust at liftoff —
+        15% more than the legendary Saturn V. The Block 1 configuration stands 322 feet tall and can
+        deliver over 27 metric tons to trans-lunar injection. Future Block 2 variants will increase
+        payload capacity to 46 metric tons, enabling heavier cargo for sustained lunar operations.
+      </p>
+      <div class="card-detail">Twin 5-segment solid rocket boosters + 4 RS-25 engines | Block 1: 27t to TLI</div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Orion Crew Capsule</h3>
+      <p>
+        Designed for deep space, Orion provides a pressurized environment for up to four astronauts
+        for 21 days. It features a glass cockpit with modern avionics, solar-powered energy (eliminating
+        Apollo's finite fuel cell constraint), a nitrogen-oxygen atmosphere matching Earth's, and a
+        European Service Module built by ESA providing propulsion, power, and thermal control.
+      </p>
+      <div class="card-detail">4 crew | 21-day endurance | ESA Service Module | 1,200+ sensors</div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Lunar Gateway Station</h3>
+      <p>
+        Humanity's first space station in lunar orbit, Gateway will mass approximately 63 metric tons
+        when fully assembled — measuring 141 ft tall, 62 ft wide, and 67 ft long. It will serve as a
+        staging point for lunar landings, a science laboratory, and a deep space operations hub. Crews
+        of four can live aboard for up to three months. It features the most powerful solar electric
+        propulsion system ever flown.
+      </p>
+      <div class="card-detail">63t mass | 15-year lifespan | PPE + HALO + I-Hab + Lunar View modules</div>
+    </div>
+
+    <div class="tech-card">
+      <h3>SpaceX Starship HLS</h3>
+      <p>
+        A purpose-built variant of SpaceX's Starship for lunar landing, standing approximately 50 meters
+        tall. It lacks heat shield tiles and flaps (no Earth reentry needed) but features landing legs,
+        a solar array band, and high-mounted thrusters positioned mid-body to avoid disturbing the lunar
+        surface during touchdown. The massive vehicle provides unprecedented payload capacity to the
+        lunar surface, enabled by an orbital refueling architecture in LEO.
+      </p>
+      <div class="card-detail">$2.89B contract | Artemis III &amp; IV | Raptor methalox engines | Orbital refueling</div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Blue Origin Blue Moon Mk2</h3>
+      <p>
+        Selected as the second Human Landing System provider, Blue Origin's Blue Moon Mark 2 uses
+        liquid hydrogen propulsion optimized for sustainable, high-performance operations. Awarded a
+        $3.4 billion contract, the lander will debut on the Artemis V mission. Blue Origin's approach
+        focuses on reusability and operational sustainability for repeated lunar missions.
+      </p>
+      <div class="card-detail">$3.4B contract | Artemis V | LH₂ propulsion | Sustainable operations</div>
+    </div>
+
+    <div class="tech-card">
+      <h3>Canadarm3 Robotic System</h3>
+      <p>
+        Building on Canada's heritage of space robotics (Canadarm, Canadarm2), Canadarm3 is an
+        AI-enabled robotic arm for Gateway. It can operate autonomously without crew, perform
+        maintenance, capture visiting vehicles, and manage external payloads. It represents a
+        generational leap in space robotics, providing a critical operational backbone for Gateway.
+      </p>
+      <div class="card-detail">CSA contribution | AI-autonomous | Next-gen robotic interfaces</div>
+    </div>
+  </div>
+
+  <div class="content-block reveal">
+    <h3>Gateway Module Breakdown</h3>
+    <p>
+      The Gateway station will be assembled incrementally across multiple Artemis missions.
+      Each module brings unique capabilities critical to sustained lunar exploration:
+    </p>
+    <!-- Accessible text version (screen readers) -->
+    <ul class="sr-only">
+      <li>PPE (Power and Propulsion Element) — Built by Maxar/Lanteris Space Systems, solar electric propulsion and power generation.</li>
+      <li>HALO (Habitation and Logistics Outpost) — Built by Northrop Grumman, pressurized command hub launching with PPE in 2027.</li>
+      <li>Lunar I-Hab — ESA-led habitation module with JAXA life support, arriving on Artemis IV.</li>
+      <li>Lunar View — ESA module with fuel tanks, docking ports, and windowed corridor. Planned 2029.</li>
+      <li>Lunar Link — Communications backbone for high-bandwidth data relay. Launches with HALO in 2027.</li>
+      <li>Crew and Science Airlock — UAE/MBRSC contribution, arriving on Artemis VI.</li>
+    </ul>
+
+    <!-- Gateway Module Stat Grid (replaces orbit chart) -->
+    <div class="stat-grid reveal">
+      <div class="stat-grid-title">Gateway Station Assembly</div>
+      <div class="stat-grid-cards gateway-grid">
+        <div class="stat-grid-card">
+          <span class="stat-grid-value">PPE</span>
+          <span class="stat-grid-unit">Power &amp; Propulsion</span>
+          <span class="stat-grid-label">Maxar/Lanteris</span>
+          <p class="stat-grid-detail">Solar electric propulsion &mdash; launches 2027</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-blue">HALO</span>
+          <span class="stat-grid-unit">Habitation Hub</span>
+          <span class="stat-grid-label">Northrop Grumman</span>
+          <p class="stat-grid-detail">Pressurized command module &mdash; launches with PPE</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-teal">I-HAB</span>
+          <span class="stat-grid-unit">International Hab</span>
+          <span class="stat-grid-label">ESA + JAXA</span>
+          <p class="stat-grid-detail">Life support systems &mdash; Artemis IV</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-silver">Lunar View</span>
+          <span class="stat-grid-unit">Refueling &amp; Docking</span>
+          <span class="stat-grid-label">ESA</span>
+          <p class="stat-grid-detail">Fuel tanks, docking ports &mdash; planned 2029</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value">Airlock</span>
+          <span class="stat-grid-unit">EVA Access</span>
+          <span class="stat-grid-label">UAE / MBRSC</span>
+          <p class="stat-grid-detail">Crew and science airlock &mdash; Artemis VI</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-blue">Lunar Link</span>
+          <span class="stat-grid-unit">Communications</span>
+          <span class="stat-grid-label">Backbone Relay</span>
+          <p class="stat-grid-detail">High-bandwidth data relay &mdash; launches 2027</p>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-teal">Orion</span>
+          <span class="stat-grid-unit">Crew Transport</span>
+          <span class="stat-grid-label">NASA / Lockheed Martin</span>
+          <p class="stat-grid-detail">4 crew, 21-day endurance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Comparison: Lunar Landers (replaces SVG 3) -->
+  <div class="image-comparison reveal">
+    <div class="image-comparison-title">Lunar Lander Scale Comparison</div>
+    <div class="image-comparison-grid">
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/as16-113-18334/as16-113-18334~large.jpg')"></div>
+        <figcaption>
+          <h4>Apollo Lunar Module</h4>
+          <span class="comparison-era">Apollo Era &middot; 1969&ndash;1972</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> 7 m (23 ft)<br>
+            <strong>Crew:</strong> 2 astronauts<br>
+            <strong>Surface stay:</strong> up to 75 hours<br>
+            <strong>Propulsion:</strong> APS / DPS hypergolic<br>
+            <strong>Missions:</strong> Apollo 11&ndash;17
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('blue-moon-concept.jpg')"></div>
+        <figcaption>
+          <h4>Blue Moon Mk2</h4>
+          <span class="comparison-era">Artemis V &middot; 2029+</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> ~16 m (52 ft)<br>
+            <strong>Crew:</strong> 2&ndash;4 astronauts<br>
+            <strong>Propulsion:</strong> BE-7 LH&#8322;/LOX<br>
+            <strong>Contract:</strong> $3.4B (Blue Origin)<br>
+            <strong>Focus:</strong> Reusability &amp; sustainability
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/11%2003%2024%20artemis%203%20on%20surface/11%2003%2024%20artemis%203%20on%20surface~large.jpg')"></div>
+        <figcaption>
+          <h4>Starship HLS</h4>
+          <span class="comparison-era">Artemis III&ndash;IV &middot; 2026+</span>
+          <p class="comparison-specs">
+            <strong>Height:</strong> ~50 m (164 ft)<br>
+            <strong>Crew:</strong> 2&ndash;4 astronauts<br>
+            <strong>Payload to surface:</strong> 100+ tonnes<br>
+            <strong>Contract:</strong> $2.89B (SpaceX)<br>
+            <strong>Refueling:</strong> Orbital depot in LEO
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="image-comparison-caption">Starship HLS is over 7&times; the height of the Apollo Lunar Module</p>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: LONG-TERM TECHNOLOGY -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="long-term-tech" aria-label="Long-term Technologies">
+  <div class="section-label reveal">Section 04 — Sustained Presence</div>
+  <h2 class="section-title reveal">Technologies for Living on the Moon</h2>
+  <p class="section-intro reveal">
+    Visiting the Moon is one thing. <em>Staying</em> is another entirely. Artemis is developing
+    an interconnected web of technologies that together enable continuous human habitation —
+    from power and shelter to air, water, food, and protection from the lunar environment's harshest threats.
+  </p>
+
+  <!-- HABITATS -->
+  <div class="content-block reveal">
+    <h3>Lunar Surface Habitats</h3>
+    <p>
+      The Artemis Base Camp envisions a fixed surface habitat at the lunar south pole capable of
+      housing up to four astronauts for month-long stays. The Foundation Habitat will serve multiple
+      roles simultaneously — a home, communications hub, science laboratory, EVA preparation and
+      repair facility, waste processing center, supply depot, and operations base. It is deliberately
+      designed as a testbed for technologies needed on Mars.
+    </p>
+    <p>
+      The habitat must provide radiation shielding, thermal regulation across extreme temperature swings
+      (from -233°C in shadow to +127°C in sunlight), micrometeorite protection, and a self-contained
+      ecosystem of life support. NASA is exploring both imported pressurized modules and in-situ
+      construction approaches — 3D printing with processed lunar regolith to build structures directly
+      from the Moon's surface material.
+    </p>
+
+    <h4>Habitable Mobility Platform</h4>
+    <p>
+      Beyond the fixed habitat, the Habitable Mobility Platform (HMP) is a pressurized rover
+      with robust life support, enabling multi-week expeditions far from base camp. Astronauts
+      can live, sleep, and work inside the pressurized cabin, dramatically expanding the exploration
+      radius compared to Apollo's unpressurized Lunar Roving Vehicle, which had a maximum range of
+      just 92 km and could only operate during a single EVA.
+    </p>
+  </div>
+
+  <!-- POWER -->
+  <div class="content-block reveal">
+    <h3>Power Generation: Nuclear Fission on the Moon</h3>
+    <p>
+      Solar power alone cannot sustain a permanent lunar presence — especially at the south pole,
+      where long lunar nights (up to 14 Earth days) plunge the surface into darkness. NASA's
+      answer is nuclear fission surface power.
+    </p>
+
+    <div class="info-box reveal">
+      <h4>Fission Surface Power (FSP) Program</h4>
+      <p>
+        Building on the earlier Kilopower project (which ended in 2018 after successful ground testing),
+        NASA and the U.S. Department of Energy are collaborating to deploy a nuclear fission reactor on
+        the Moon by 2030. The most recent design targets <strong class="hl">100 kWe output</strong>
+        using a closed Brayton cycle power conversion system — enough to power multiple habitats,
+        ISRU plants, and charging stations simultaneously. Westinghouse is developing a scaled lunar
+        version of its eVinci sodium-cooled microreactor under a Phase 1 contract with partner Aerojet
+        Rocketdyne. Unlike solar, nuclear provides continuous, reliable power regardless of lighting
+        conditions, dust accumulation, or location.
+      </p>
+    </div>
+  </div>
+
+  <!-- ISRU -->
+  <div class="content-block reveal">
+    <h3>In-Situ Resource Utilization (ISRU)</h3>
+    <p>
+      ISRU is the single most transformative technology for sustained lunar operations.
+      Rather than launching every kilogram of water, oxygen, and propellant from Earth at
+      enormous cost (~$1 million per kg to the lunar surface), ISRU extracts and processes
+      resources directly from the Moon itself.
+    </p>
+
+    <div class="feature-list reveal">
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Water Ice Extraction</strong>
+          Cold trap/freeze distillation methods have advanced to TRL 3–4. Active and passive cooling
+          designs can process water vapor at rates sufficient for prototype/flight design. Water ice
+          from permanently shadowed craters is heated, captured as vapor, and condensed into liquid.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Oxygen from Regolith</strong>
+          Lunar soil (regolith) is approximately 43% oxygen by mass, bound in metal oxides. Electrolysis
+          and carbothermal reduction processes can liberate this oxygen for breathing and as a rocket
+          propellant oxidizer — enabling lunar-manufactured fuel.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Propellant Production</strong>
+          Extracted water can be electrolyzed into hydrogen and oxygen — the same propellants used by
+          many rocket engines. A lunar propellant depot could dramatically reduce the mass (and cost)
+          needed for return trips and Mars-bound missions.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>3D Construction Printing</strong>
+          Regolith-based 3D printing and sintering technologies can produce structural components,
+          landing pads, radiation shielding walls, and even road surfaces — reducing reliance on
+          launched materials and enabling infrastructure that would be impossible to ship from Earth.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACESUITS -->
+  <div class="content-block reveal">
+    <h3>AxEMU: The Next-Generation Lunar Spacesuit</h3>
+    <p>
+      The Axiom Extravehicular Mobility Unit (AxEMU), developed by Axiom Space in collaboration
+      with fashion house Prada for outer-layer materials, represents a quantum leap over both Apollo's
+      A7L suits and the Space Shuttle/ISS-era EMUs. The suit is designed for the unique challenges
+      of the lunar south pole environment.
+    </p>
+
+    <div class="feature-list reveal">
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Full Mobility</strong>
+          Innovative arm and leg joints enable walking, kneeling, bending, and complex manual tasks —
+          motions that were extremely difficult or impossible in Apollo suits. Astronauts can enter the
+          suit alone via a rear-entry hatch.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>4G/LTE Communications</strong>
+          Built-in 4G cellular communications and HD camera systems provide real-time high-definition
+          video and data transmission. An Oakley-designed visor provides enhanced visibility.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Regenerable Life Support</strong>
+          An advanced backpack with regenerable CO₂ scrubbing (replacing Apollo's single-use lithium
+          hydroxide canisters), robust cooling systems, and food/water delivery supports 8+ hour EVAs.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Extreme Temperature Tolerance</strong>
+          Engineered to withstand the full range of south pole temperatures, including at least two hours
+          in permanently shadowed regions where temperatures plunge to -233°C (40 K).
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Universal Sizing</strong>
+          Unlike Apollo suits designed only for male astronauts, AxEMU accommodates at least 90% of
+          the U.S. male and female population — reflecting the diverse modern astronaut corps.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-text">
+          <strong>Onboard Diagnostics</strong>
+          Multiple redundant systems and an onboard diagnostic computer continuously monitor suit
+          health, providing real-time alerts and life support status to both the crew and mission control.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Comparison: Spacesuits (replaces SVG 4) -->
+  <div class="image-comparison reveal">
+    <div class="image-comparison-title">Spacesuit Evolution: A7L &rarr; AxEMU</div>
+    <div class="image-comparison-grid">
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('https://images-assets.nasa.gov/image/as17-134-20382/as17-134-20382~large.jpg')"></div>
+        <figcaption>
+          <h4>Apollo A7L</h4>
+          <span class="comparison-era">1969 &middot; Apollo Era</span>
+          <p class="comparison-specs">
+            <strong>EVA duration:</strong> up to 7 hours<br>
+            <strong>Mobility:</strong> Bellows / convolute joints<br>
+            <strong>Sizing:</strong> Custom-fit per astronaut<br>
+            <strong>PLSS:</strong> Rectangular backpack + OPS<br>
+            <strong>Visor:</strong> Fishbowl helmet + LEVA gold visor<br>
+            <strong>Comms:</strong> VHF analog voice only
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="comparison-card">
+        <div class="comparison-img" style="background-image: url('artemis-spacesuit-comparison.webp')"></div>
+        <figcaption>
+          <h4>Axiom AxEMU</h4>
+          <span class="comparison-era">2025+ &middot; Artemis Era</span>
+          <p class="comparison-specs">
+            <strong>EVA duration:</strong> 8+ hours<br>
+            <strong>Mobility:</strong> Mechanical bearing joints<br>
+            <strong>Sizing:</strong> Fits 90%+ male &amp; female population<br>
+            <strong>Entry:</strong> Rear-entry hatch (suitport-ready)<br>
+            <strong>Visor:</strong> Bubble helmet + HD camera array<br>
+            <strong>Comms:</strong> 4G digital + HD video
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="image-comparison-caption">From custom-fitted analog suits to universal digital exploration systems</p>
+  </div>
+
+  <!-- DUST MITIGATION -->
+  <div class="content-block reveal">
+    <h3>Lunar Dust Mitigation</h3>
+    <p>
+      Lunar dust was Apollo's most persistent enemy. The regolith particles are razor-sharp
+      (never weathered by wind or water), electrostatically charged (clinging tenaciously to any surface),
+      and fine enough to infiltrate seals and abrade optical coatings. Inhaled, they pose serious
+      respiratory hazards. Artemis is deploying multiple countermeasures:
+    </p>
+
+    <div class="info-box reveal">
+      <h4>Electrodynamic Dust Shield (EDS) — Flight Proven</h4>
+      <p>
+        In March 2025, NASA's Electrodynamic Dust Shield was successfully tested on the lunar surface
+        during Firefly Aerospace's Blue Ghost Mission 1. The technology uses transparent electrodes and
+        oscillating electric fields to actively lift and repel dust particles from surfaces. It can protect
+        thermal radiators, solar panels, camera lenses, spacesuit visors, boots, and helmet surfaces.
+        This flight-proven technology is now on track for integration into Artemis surface hardware.
+      </p>
+    </div>
+
+    <p>
+      Additionally, NASA is developing an electron beam "Moon Duster" — a handheld device that can
+      clean dust from any surface without requiring embedded electrode layers. Unlike the EDS (which must
+      be built into surfaces), the Moon Duster is a standalone tool, offering flexibility for maintaining
+      equipment and suits during extended surface operations.
+    </p>
+  </div>
+
+  <!-- COMMUNICATIONS -->
+  <div class="content-block reveal">
+    <h3>Laser Communications: The End of the Radio Era</h3>
+    <p>
+      Apollo astronauts communicated with Earth via radio frequencies delivering a few kilobits per second —
+      enough for scratchy voice and low-resolution telemetry. Artemis ushers in the era of deep-space
+      optical communications.
+    </p>
+
+    <!-- Accessible text fallback -->
+    <div class="sr-only">
+      <p>260 Mbps from the Moon (O2O). 1.2 Gbps via LCRD relay. 4K Live Video from Lunar Orbit. ~50% Less Size, Weight and Power.</p>
+    </div>
+
+    <!-- Optical Communications Stat Grid (replaces orbit chart) -->
+    <div class="stat-grid reveal">
+      <div class="stat-grid-title">Optical Communications Performance</div>
+      <div class="stat-grid-cards">
+        <div class="stat-grid-card">
+          <span class="stat-grid-value">260</span>
+          <span class="stat-grid-unit">Mbps</span>
+          <span class="stat-grid-label">Moon to Earth (O2O)</span>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-blue">1.2</span>
+          <span class="stat-grid-unit">Gbps</span>
+          <span class="stat-grid-label">Laser Relay Uplink (LCRD)</span>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-teal">4K</span>
+          <span class="stat-grid-unit">Live</span>
+          <span class="stat-grid-label">Video from Lunar Orbit</span>
+        </div>
+        <div class="stat-grid-card">
+          <span class="stat-grid-value color-silver">~50%</span>
+          <span class="stat-grid-unit">Less</span>
+          <span class="stat-grid-label">Size, Weight &amp; Power</span>
+        </div>
+      </div>
+    </div>
+              <div class="satellite angle-180 grow-2x">
+                <div class="capsule horizontal at-center">
+                  <span class="comm-stat-label label-teal"><span class="stat-val">4K</span> Live Video</span>
+                </div>
+              </div>
+              <div class="satellite angle-270 grow-2x">
+                <div class="capsule horizontal at-center">
+                  <span class="comm-stat-label label-silver"><span class="stat-val">~50%</span> Less SWaP</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p>
+      The Orion Artemis II Optical Communications System (O2O) uses a 4-inch telescope with precision
+      gimbals to maintain a laser link with ground terminals on Earth, transmitting at 260 Mbps — fast
+      enough for 4K high-definition video streaming from lunar distance. The system comprises three
+      components: an optical module (telescope + gimbals), a modem (laser-to-data conversion), and a
+      controller (interface with Orion's avionics). Meanwhile, NASA's LCRD relay in geosynchronous orbit
+      has already demonstrated 1.2 Gbps throughput, and the Deep Space Optical Communications (DSOC)
+      experiment aboard the Psyche mission is proving the concept at Mars distances.
+    </p>
+  </div>
+
+  <!-- RADIATION -->
+  <div class="content-block reveal">
+    <h3>Radiation Shielding</h3>
+    <p>
+      Beyond Earth's protective magnetosphere, crews face constant galactic cosmic radiation (GCR)
+      and the risk of sudden, intense solar particle events (SPEs). Apollo astronauts were exposed
+      to significant radiation doses during their brief missions; long-duration stays demand robust
+      protection.
+    </p>
+    <p>
+      Artemis addresses this through multiple layers: Orion's crew module incorporates radiation-shielded
+      "storm shelters" where crew can retreat during SPEs. Surface habitats will use regolith piling
+      or 3D-printed regolith structures as shielding — the lunar soil itself is an effective radiation
+      absorber when stacked sufficiently thick. Water, a natural radiation moderator, can be incorporated
+      into habitat wall cavities. Advanced dosimetry and space weather forecasting systems provide early
+      warning, giving crews time to seek shelter.
+    </p>
+  </div>
+
+  <!-- THERMAL -->
+  <div class="content-block reveal">
+    <h3>Thermal Management</h3>
+    <p>
+      The lunar surface presents one of the most extreme thermal environments in the solar system.
+      At the south pole, sunlit areas reach approximately 127°C (260°F) while permanently shadowed
+      craters plunge to -233°C (-387°F) — a range of 360°C that hardware and suits must endure,
+      sometimes within meters of each other.
+    </p>
+    <p>
+      Artemis thermal systems employ multi-layer insulation (MLI), active fluid cooling loops,
+      advanced radiator designs (protected from dust by EDS technology), and heat-pipe systems that
+      can efficiently transfer thermal energy. The AxEMU suit features its own active cooling system
+      in the backpack, and surface habitats incorporate both passive insulation and active thermal
+      control to maintain shirtsleeve conditions inside.
+    </p>
+  </div>
+
+  <!-- FOOD & BIOREGENERATIVE -->
+  <div class="content-block reveal">
+    <h3>Food Production Research</h3>
+    <p>
+      While early Artemis missions will rely on pre-packaged food supplies, NASA's long-term vision
+      includes bioregenerative life support — growing food on the Moon. NASA's Veggie and Advanced
+      Plant Habitat experiments on the ISS have successfully grown lettuce, radishes, peppers, and
+      other crops in microgravity. Lunar greenhouses, potentially using LED lighting powered by
+      nuclear fission reactors and regolith-derived water, could supplement crew nutrition during
+      extended stays, reduce supply chain dependence, and provide psychological benefits.
+    </p>
+  </div>
+</section>
+
+<!-- CINEMATIC IMAGE BREAK: Gateway Render -->
+<div class="section-image" style="background-image:url('https://images-assets.nasa.gov/image/Artemis%20-%20Gateway%20-%20Artemis%20IV%20-%20Gateway%20Landscape/Artemis%20-%20Gateway%20-%20Artemis%20IV%20-%20Gateway%20Landscape~large.jpg')">
+  <span class="image-caption">Lunar Gateway — NASA concept render</span>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION: LUNAR SOUTH POLE -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="south-pole" class="section-bg" aria-label="Lunar South Pole" style="--section-bg-image: url('https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004716/shackleton_split_final_print.jpg')">
+  <div class="section-label reveal">Section 05 — The Target</div>
+  <h2 class="section-title reveal">The Lunar South Pole:<br>A Scientific Treasure Trove</h2>
+  <p class="section-intro reveal">
+    Artemis deliberately targets the lunar south pole — a region fundamentally different from
+    the equatorial sites visited by Apollo. It is one of the most scientifically compelling
+    locations in the entire solar system, and also the most strategically valuable for sustaining
+    human presence.
+  </p>
+
+  <div class="pull-quote reveal">
+    <p>
+      "The permanently shadowed craters of the lunar south pole are cold traps that contain
+      fossil records of hydrogen, water ice, and other volatiles dating from the early Solar System —
+      a scientific time capsule billions of years old."
+    </p>
+    <cite>— Lunar and Planetary Institute</cite>
+  </div>
+
+  <div class="content-block reveal">
+    <h3>Permanently Shadowed Regions (PSRs)</h3>
+    <p>
+      Due to the Moon's minimal axial tilt (just 1.5°), the interiors of deep craters near the
+      south pole have not seen sunlight in billions of years. These permanently shadowed regions
+      maintain temperatures between 40 K and 110 K (-233°C to -163°C), cold enough to trap and
+      preserve volatile compounds — most importantly water ice — delivered by comets and asteroids
+      over geological timescales.
+    </p>
+
+    <h4>Water Ice Deposits</h4>
+    <p>
+      Multiple missions have confirmed the presence of water ice in south polar PSRs. NASA's LCROSS
+      mission directly detected water in Cabeus crater. The Lunar Reconnaissance Orbiter (LRO) has
+      shown that ice deposits are more widespread than initially believed, extending to at least
+      77° south latitude. These deposits are not surface frost but are mixed into the upper layers
+      of regolith, requiring excavation and thermal processing to extract.
+    </p>
+
+    <h4>Geological Significance</h4>
+    <p>
+      The south pole region includes portions of the South Pole–Aitken Basin, one of the largest
+      and oldest impact structures in the solar system (approximately 2,500 km in diameter). Studying
+      the exposed crustal and potentially mantle material provides a window into the Moon's interior
+      composition and the violent early history of the inner solar system. The region's geology
+      records the Late Heavy Bombardment period, when the inner planets were pelted by a surge of
+      asteroid and comet impacts approximately 3.9 billion years ago.
+    </p>
+
+    <h4>Strategic Advantages</h4>
+    <p>
+      Mountain peaks near the south pole — the so-called "peaks of eternal light" — receive near-constant
+      sunlight, providing ideal locations for solar power generation. The combination of nearly
+      permanent solar energy on elevated terrain with water ice resources in nearby shadowed craters
+      makes the south pole the optimal site for a permanent base, offering both the energy to sustain
+      operations and the raw materials to support them.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: INTERNATIONAL & COMMERCIAL PARTNERS -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="partners" aria-label="International and Commercial Partners">
+  <div class="section-label reveal">Section 06 — Global Collaboration</div>
+  <h2 class="section-title reveal">International &amp; Commercial Partnerships</h2>
+  <p class="section-intro reveal">
+    Unlike Apollo — a purely American endeavor — Artemis is fundamentally international
+    and deeply reliant on commercial partnerships. This distributed model spreads costs,
+    accelerates innovation, and builds a coalition for sustained exploration.
+  </p>
+
+  <div class="partner-grid reveal">
+    <div class="partner-card partner-lead">
+      <div class="partner-abbr">NASA</div>
+      <div class="partner-name">United States</div>
+      <div class="partner-role">Program Lead</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-abbr">ESA</div>
+      <div class="partner-name">European Space Agency</div>
+      <div class="partner-role">Orion Service Module, I-Hab, Lunar View</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-abbr">JAXA</div>
+      <div class="partner-name">Japan</div>
+      <div class="partner-role">I-Hab Life Support</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-abbr">CSA</div>
+      <div class="partner-name">Canada</div>
+      <div class="partner-role">Canadarm3, Crew</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-abbr">MBRSC</div>
+      <div class="partner-name">United Arab Emirates</div>
+      <div class="partner-role">Gateway Airlock</div>
+    </div>
+  </div>
+
+  <div class="content-block reveal">
+    <h3>Commercial Partners</h3>
+    <p>
+      Artemis represents a paradigm shift from Apollo's fully government-controlled model to one
+      where commercial companies are not just contractors but innovation partners with significant
+      design autonomy:
+    </p>
+    <ul>
+      <li><strong class="hl">SpaceX</strong> — Starship Human Landing System for Artemis III and IV ($2.89B). Also provides Falcon Heavy launches for logistics and commercial resupply.</li>
+      <li><strong class="hl">Blue Origin</strong> — Blue Moon Mk2 Human Landing System for Artemis V and beyond ($3.4B). Provides competitive redundancy in lander capability.</li>
+      <li><strong class="hl">Northrop Grumman</strong> — HALO module for Gateway. Builds on heritage from Cygnus cargo spacecraft and ISS module experience.</li>
+      <li><strong class="hl">Maxar / Lanteris Space Systems</strong> — Power and Propulsion Element (PPE) for Gateway, including record-setting solar electric propulsion.</li>
+      <li><strong class="hl">Axiom Space</strong> — AxEMU next-generation spacesuits, developed in partnership with Prada for outer-layer design and Oakley for visor systems.</li>
+      <li><strong class="hl">Lockheed Martin</strong> — Orion crew capsule prime contractor; also involved in surface habitat development.</li>
+      <li><strong class="hl">Boeing</strong> — SLS core stage manufacturer, responsible for the main propulsion structure and RS-25 engine integration.</li>
+      <li><strong class="hl">Aerojet Rocketdyne</strong> — RS-25 engines for SLS and propulsion work on SRBs; also partners with Westinghouse on FSP nuclear reactor development.</li>
+      <li><strong class="hl">Thales Alenia Space</strong> — Prime contractor for the UAE's Gateway airlock module, also contributing to other habitation elements.</li>
+      <li><strong class="hl">Firefly Aerospace</strong> — Commercial lunar delivery services; Blue Ghost Mission 1 tested NASA's EDS dust shield on the lunar surface.</li>
+    </ul>
+  </div>
+
+  <div class="info-box gold reveal">
+    <h4>The Artemis Accords</h4>
+    <p>
+      To govern international cooperation, NASA established the Artemis Accords — a framework of
+      bilateral agreements grounded in the 1967 Outer Space Treaty. As of 2025, over 40 nations have
+      signed the Accords, committing to principles of peaceful exploration, transparency, interoperability,
+      emergency assistance, registration of space objects, release of scientific data, protection of
+      heritage sites, responsible resource extraction, and deconfliction of activities. This diplomatic
+      infrastructure is itself a major achievement, building the governance framework for a new era of
+      space activity.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: MISSION TIMELINE -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="timeline" aria-label="Mission Timeline">
+  <div class="section-label reveal">Section 07 — Sequence of Missions</div>
+  <h2 class="section-title reveal">Mission Timeline</h2>
+  <p class="section-intro reveal">
+    From the uncrewed test flight of Artemis I to the establishment of permanent
+    infrastructure, each mission builds upon the last in a deliberate, cumulative campaign.
+  </p>
+
+  <div class="timeline reveal">
+    <div class="timeline-item completed">
+      <div class="timeline-year">November 2022</div>
+      <div class="timeline-title">Artemis I — Uncrewed Test Flight</div>
+      <div class="timeline-desc">
+        The inaugural SLS launch sent an uncrewed Orion capsule on a 25.5-day mission around
+        the Moon and back, traveling 1.4 million miles. The mission validated SLS performance,
+        Orion's heat shield at lunar-return velocities (25,000 mph), and all critical systems.
+        Orion flew farther from Earth than any spacecraft designed for humans — 268,563 miles.
+        Mission: <strong class="hl-gold">Complete success.</strong>
+      </div>
+    </div>
+
+    <div class="timeline-item current">
+      <div class="timeline-year">April 2026 (NET)</div>
+      <div class="timeline-title">Artemis II — First Crewed Lunar Flyby in 50 Years</div>
+      <div class="timeline-desc">
+        A 10-day crewed mission carrying NASA astronauts Reid Wiseman, Victor Glover, and
+        Christina Koch, plus CSA astronaut Jeremy Hansen on a free-return trajectory around
+        the Moon. Glover will become the first person of color, Koch the first woman, and
+        Hansen the first non-American to fly beyond Earth orbit. The mission will test Orion's
+        life support, navigation, and the O2O laser communication system with crew aboard. A
+        helium flow issue detected in February 2026 caused a rollback to the VAB for investigation.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">Mid-2027 (NET)</div>
+      <div class="timeline-title">Artemis III — Return to the Lunar Surface</div>
+      <div class="timeline-desc">
+        The first crewed lunar landing since 1972. Two astronauts will transfer from Orion
+        to SpaceX's Starship HLS in lunar orbit, descend to the south pole, and spend
+        approximately seven days on the surface conducting at least five EVAs in AxEMU suits.
+        This mission lands the first woman and first person of color on the Moon.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">2027</div>
+      <div class="timeline-title">Gateway PPE + HALO Launch</div>
+      <div class="timeline-desc">
+        The foundational elements of Gateway — the Power and Propulsion Element and Habitation
+        and Logistics Outpost — launch together and begin autonomous transit to Near-Rectilinear
+        Halo Orbit (NRHO) around the Moon. Lunar Link communications module launches pre-attached.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">Late 2028 (NET)</div>
+      <div class="timeline-title">Artemis IV — Gateway Assembly Begins</div>
+      <div class="timeline-desc">
+        A crewed Orion transports ESA's Lunar I-Hab module to Gateway, docking it with HALO.
+        First crew to enter and activate Gateway. Starship HLS performs second crewed landing.
+        Marks the beginning of Gateway as an operational station.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">Early 2030 (NET)</div>
+      <div class="timeline-title">Artemis V — Blue Origin's Debut</div>
+      <div class="timeline-desc">
+        Blue Origin's Blue Moon Mk2 lander performs its first crewed landing, providing a second
+        independent lunar access capability. Gateway continues expansion. Extended surface
+        operations and early ISRU technology demonstrations.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">Early 2031 (NET)</div>
+      <div class="timeline-title">Artemis VI — Expanding the Footprint</div>
+      <div class="timeline-desc">
+        UAE's crew and science airlock module arrives at Gateway. Lunar View module integration.
+        After Artemis VI, NASA targets yearly crewed landings — transitioning from exploration
+        sorties to sustained presence with increasing infrastructure deployment.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">~2030</div>
+      <div class="timeline-title">Nuclear Fission Reactor Deployment</div>
+      <div class="timeline-desc">
+        First fission surface power system delivered to the lunar surface, providing 100 kWe
+        of continuous, sunlight-independent power — a critical enabler for permanent habitation,
+        ISRU operations, and the Artemis Base Camp.
+      </div>
+    </div>
+
+    <div class="timeline-item future">
+      <div class="timeline-year">2030s</div>
+      <div class="timeline-title">Artemis Base Camp — Permanent Presence</div>
+      <div class="timeline-desc">
+        Surface habitat deployment, ISRU pilot plant activation, Lunar Terrain Vehicle and
+        Habitable Mobility Platform operations. Routine 30-day crew rotations. The Moon
+        becomes humanity's first permanent off-world outpost — and the proving ground for Mars.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CINEMATIC IMAGE BREAK: Orion with Earth and Moon -->
+<div class="section-image" style="background-image:url('sls-moon-pad.jpg')">
+  <span class="image-caption">SLS on Launch Pad 39B with the Moon rising — Kennedy Space Center, 2022 / NASA</span>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION: PATH TO MARS -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section id="path-to-mars" class="section-bg" aria-label="Path to Mars" style="--section-bg-image: url('mars-lander-concept.jpg')">
+  <div class="section-label reveal">Section 08 — The Horizon</div>
+  <h2 class="section-title reveal">The Moon as Mars Proving Ground</h2>
+  <p class="section-intro reveal">
+    Artemis is explicitly designed as a stepping stone. Every technology tested on the Moon —
+    every habitat, reactor, ISRU plant, and spacesuit — is a dress rehearsal for the ultimate
+    goal: sending humans to Mars.
+  </p>
+
+  <div class="pull-quote reveal">
+    <p>
+      "The Moon is the proving ground. Mars is the horizon goal. Everything we learn living and
+      working on the lunar surface brings us closer to landing the first humans on another planet."
+    </p>
+    <cite>— NASA Strategic Framework</cite>
+  </div>
+
+  <div class="content-block reveal">
+    <h3>Why the Moon First?</h3>
+    <p>
+      Mars is 1,000 times farther than the Moon. A crewed Mars mission will require 2–3 years
+      of total transit and surface time, compared to weeks on the Moon. Communication delays
+      of up to 24 minutes each way (vs. 1.3 seconds to the Moon) demand autonomous systems.
+      Resupply is essentially impossible. Every system must work perfectly, for years, without
+      the safety net of a quick return to Earth.
+    </p>
+    <p>
+      The Moon offers a near-Earth testbed where these systems can be validated with the
+      ability to abort and return home in days. It's close enough to iterate quickly, yet
+      harsh enough to expose design flaws before they become fatal on a Mars mission.
+    </p>
+  </div>
+
+  <div class="tech-grid reveal">
+    <div class="tech-card">
+      <h3>Habitat Systems</h3>
+      <p>
+        Lunar habitats will validate closed-loop life support, radiation protection, thermal
+        management, and crew psychology for long-duration stays. Mars habitats will be
+        evolutionary descendants, adapted for a CO₂ atmosphere and lower gravity (0.38g vs. 0.16g).
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>Nuclear Power</h3>
+      <p>
+        The FSP reactor tested on the Moon will be essential on Mars, where dust storms can
+        block solar panels for months. Nuclear fission provides the reliable baseline power
+        that solar alone cannot guarantee at Mars distance (1.5 AU from the Sun).
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>ISRU at Scale</h3>
+      <p>
+        If ISRU works on the Moon — extracting water and oxygen from regolith and ice —
+        similar techniques can produce propellant from Mars's CO₂ atmosphere and subsurface
+        ice. The MOXIE experiment on Perseverance already demonstrated oxygen extraction from
+        Mars's atmosphere; Artemis will scale the concept.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>Human Health</h3>
+      <p>
+        Extended lunar stays will generate critical data on partial-gravity health effects,
+        radiation exposure management, psychological endurance, and telemedicine in austere
+        environments. This biomedical knowledge is irreplaceable and cannot be simulated on Earth.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>Autonomy &amp; Robotics</h3>
+      <p>
+        Gateway's Canadarm3 AI-autonomous operations, autonomous surface rovers, and crew
+        self-sufficiency protocols rehearse the autonomy required when Mars communication
+        delays make real-time Earth control impossible.
+      </p>
+    </div>
+
+    <div class="tech-card">
+      <h3>Deep Space Operations</h3>
+      <p>
+        Orion's 21-day deep space capability, Gateway's 3-month crew stays, and extended
+        surface missions build the operational cadence — mission planning, crew rotations,
+        logistics chains, and contingency protocols — needed for multi-year Mars expeditions.
+      </p>
+    </div>
+  </div>
+
+  <div class="info-box red reveal">
+    <h4>The Mars Challenge by the Numbers</h4>
+    <p>
+      Mars is approximately 225 million km away at closest approach (vs. 384,400 km to the Moon — nearly 600× farther).
+      One-way transit takes 7–9 months. Communication delay is 4–24 minutes each way.
+      A round-trip mission would last approximately 2.5 years.
+      Crew would need approximately 20,000 kg of consumables, or robust ISRU to generate supplies locally.
+      The entry velocity into Mars's thin atmosphere would be approximately 5.5 km/s — requiring advanced
+      heat shields and deceleration systems tested nowhere but in actual deep space missions like Artemis.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION: CONCLUSION -->
+<!-- ============================================================ -->
+<div class="section-divider"></div>
+<section>
+  <div class="section-label reveal">Section 09 — Looking Up</div>
+  <h2 class="section-title reveal">The Road Ahead</h2>
+
+  <div class="content-block reveal">
+    <p>
+      Artemis is more than a return to the Moon — it is a fundamentally different kind of space program.
+      Where Apollo proved that humans <em>could</em> reach the Moon, Artemis is proving that we can
+      <em>stay</em>. Where Apollo was a sprint, Artemis is the beginning of a permanent expansion
+      of human civilization beyond Earth.
+    </p>
+    <p>
+      The technologies under development — nuclear fission reactors, regenerable life support, in-situ
+      resource extraction, autonomous robotics, optical communications, advanced habitats — are not
+      just lunar technologies. They are the building blocks of a multi-planetary species. Each system
+      tested and proven on the Moon brings the first human footprint on Mars measurably closer.
+    </p>
+    <p>
+      With over 40 nations signed to the Artemis Accords, commercial partners providing unprecedented
+      innovation velocity, and a clear, cumulative mission architecture, the program represents perhaps
+      the most ambitious and well-structured exploration campaign in human history. The next decade will
+      see Gateway assembled, the south pole explored, reactors humming in the lunar night, and water
+      flowing from ancient ice — all in preparation for the day a crew departs not for the Moon,
+      but for Mars.
+    </p>
+  </div>
+
+  <div class="pull-quote reveal">
+    <p>
+      "We go to the Moon not because it is easy, but because it is the next step.
+      And the step after that is Mars."
+    </p>
+    <cite>— The Artemis Generation</cite>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ARTEMIS</div>
+  <p>
+    A comprehensive report on NASA's Artemis program, its technologies for sustained
+    lunar presence, and the road to Mars. Data sourced from NASA, ESA, CSA, JAXA,
+    and partner organizations. Compiled February 2026.
+  </p>
+
+  <div class="sources">
+    <h4>Sources &amp; References</h4>
+    <a href="https://www.nasa.gov/humans-in-space/artemis/" target="_blank">NASA — Artemis Program Overview</a>
+    <a href="https://www.nasa.gov/reference/apollo-to-artemis/" target="_blank">NASA — Apollo to Artemis</a>
+    <a href="https://www.nasa.gov/mission/artemis-ii/" target="_blank">NASA — Artemis II Mission Page</a>
+    <a href="https://www.nasa.gov/reference/gateway-about/" target="_blank">NASA — Gateway Space Station</a>
+    <a href="https://www.nasa.gov/reference/human-landing-systems-2/" target="_blank">NASA — Human Landing Systems</a>
+    <a href="https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/" target="_blank">NASA — Fission Surface Power</a>
+    <a href="https://www.nasa.gov/overview-in-situ-resource-utilization/" target="_blank">NASA — In-Situ Resource Utilization</a>
+    <a href="https://www.nasa.gov/image-article/nasas-dust-shield-successfully-repels-lunar-regolith-on-moon/" target="_blank">NASA — Electrodynamic Dust Shield</a>
+    <a href="https://www.nasa.gov/directorates/somd/space-communications-navigation-program/o2o/" target="_blank">NASA — Orion Optical Communications (O2O)</a>
+    <a href="https://www.nasa.gov/communicating-with-missions/lasercomms/" target="_blank">NASA — Laser Communications</a>
+    <a href="https://www.nasa.gov/blogs/missions/2020/10/28/lunar-living-nasas-artemis-base-camp-concept/" target="_blank">NASA — Artemis Base Camp Concept</a>
+    <a href="https://www.axiomspace.com/axiom-suit" target="_blank">Axiom Space — AxEMU Spacesuit</a>
+    <a href="https://spacecenter.org/artemis-i-how-does-artemis-compare-to-apollo/" target="_blank">Space Center Houston — Apollo vs Artemis</a>
+    <a href="https://en.wikipedia.org/wiki/Artemis_program" target="_blank">Wikipedia — Artemis Program</a>
+    <a href="https://en.wikipedia.org/wiki/Lunar_Gateway" target="_blank">Wikipedia — Lunar Gateway</a>
+    <a href="https://en.wikipedia.org/wiki/Starship_HLS" target="_blank">Wikipedia — Starship HLS</a>
+    <a href="https://en.wikipedia.org/wiki/Lunar_south_pole" target="_blank">Wikipedia — Lunar South Pole</a>
+    <a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Exploration/Gateway" target="_blank">ESA — Gateway</a>
+    <a href="https://www.asc-csa.gc.ca/eng/astronomy/moon-exploration/gateway.asp" target="_blank">Canadian Space Agency — Gateway</a>
+  </div>
+</footer>
+
+</div><!-- .container -->
+
+<button class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4L4 12h12L10 4z" fill="currentColor"/></svg>
+</button>
+
+<script>
+(function() {
+  // Hamburger toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      toggle.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    // Close on link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Scroll spy
+  const sections = document.querySelectorAll('section[id]');
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const spyObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navAnchors.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  sections.forEach(s => spyObserver.observe(s));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // Back to top
+  const btn = document.querySelector('.back-to-top');
+  if (btn) {
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > window.innerHeight);
+    }, { passive: true });
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Hero parallax (subtle glow shift)
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        hero.style.setProperty('--parallax-y', (y * 0.3) + 'px');
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
